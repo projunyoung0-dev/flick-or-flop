@@ -9,7 +9,8 @@ Hackathon 2026** — **Category 3 (Event Mini Game)**.
 |---|---|
 | 🎮 **Play now** | https://projunyoung0-dev.github.io/flick-or-flop/ |
 | 🖥 **Booth leaderboard monitor** | https://projunyoung0-dev.github.io/flick-or-flop/?board=1 |
-| 🎬 **Demo video (≤ 3 min, YouTube)** | _(link added after upload — see the Devpost submission)_ |
+| 🎬 **Demo video (≤ 3 min, YouTube)** | https://youtu.be/zy5TheHQYk8 |
+| 🏆 **Devpost submission** | https://devpost.com/software/flick-or-flop |
 | 🧾 **QA report (written by JetBrains Junie)** | [`QA_REPORT.md`](QA_REPORT.md) |
 | 🤖 **AI workflow story (Bonus Prize entry)** | [`AI_SHOWCASE.md`](AI_SHOWCASE.md) |
 | 📐 **Methodology write-up** | [`METHODOLOGY.md`](METHODOLOGY.md) |
