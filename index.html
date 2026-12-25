@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="FLICK OR FLOP — a 60-second booth-ready flick & reaction arcade game. One mouse, zero excuses.">
+<meta name="theme-color" content="#050816">
+<title>FLICK OR FLOP — 60-Second Booth Arcade</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050816'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%2322e6ff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff2e88'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="app" data-screen="attract">
+
+  <!-- ============ GAME LAYER ============ -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- HUD (in-round) -->
+  <header id="hud" aria-hidden="true">
+    <div class="hud-score">
+      <span class="hud-label">SCORE</span>
+      <span id="score">0</span>
+    </div>
+    <div class="hud-timer">
+      <div id="timerBar"><div id="timerFill"></div></div>
+      <span id="timeText">60.0</span>
+    </div>
+    <div class="hud-combo">
+      <span class="hud-label">COMBO</span>
+      <span id="combo">×0</span>
+    </div>
+  </header>
+
+  <!-- ATTRACT -->
+  <section id="attract" class="screen">
+    <div class="attract-left">
+      <div class="brand-tag">BOOTH ARCADE // 60 SECONDS</div>
+      <h1 class="logo">FLICK<span class="logo-or">OR</span>FLOP</h1>
+      <p class="tagline">CLICK THE CYAN ORBS. <span>DODGE THE RED MINES.</span></p>
+      <button id="startBtn" class="cta" type="button">
+        <span class="cta-main">CLICK ANYWHERE TO START</span>
+        <span class="cta-sub">one mouse · zero tutorial · 60 seconds</span>
+      </button>
+      <ul class="quick-rules">
+        <li><i class="dot cyan"></i>Tap an orb before its ring runs out — faster = bigger score</li>
+        <li><i class="dot red"></i>Touch a red mine and your combo goes up in smoke</li>
+        <li><i class="dot yellow"></i>Stack combos. Break a record. Taunt your friends.</li>
+      </ul>
+    </div>
+    <aside class="attract-right">
+      <div class="board-panel">
+        <div class="board-head">
+          <span class="board-title">LOCAL TOP 10</span>
+          <span class="board-live"><i></i>LIVE</span>
+        </div>
+        <ol id="attractBoard" class="board-list"></ol>
+        <div class="board-foot">Saved on this device · no Wi-Fi needed</div>
+      </div>
+      <div class="attract-controls">
+        <button id="muteBtnTop" class="ghost-btn" type="button">🔊 SOUND ON</button>
+        <button id="fsBtn" class="ghost-btn" type="button">⛶ FULLSCREEN</button>
+        <a class="ghost-btn" href="?board=1" target="_blank" rel="noopener">🖥 BOOTH BOARD ↗</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <div id="countdown" class="overlay hidden" aria-hidden="true">
+    <div id="countNum">3</div>
+    <div class="count-sub">GET YOUR MOUSE READY</div>
+  </div>
+
+  <!-- RESULT -->
+  <section id="result" class="screen hidden" aria-hidden="true">
+    <div class="result-card">
+      <div class="result-head">
+        <div class="result-tier" id="resTier">CERTIFIED FLOP</div>
+        <div class="result-rank" id="resRank">#0</div>
+      </div>
+      <div class="result-score-row">
+        <span class="result-score" id="resScore">0</span>
+        <span class="result-unit">PTS</span>
+        <span class="result-best hidden" id="resBest">NEW RECORD!</span>
+      </div>
+      <p class="result-taunt" id="resTaunt">…</p>
+      <div class="result-stats">
+        <div><b id="resHits">0</b><span>HITS</span></div>
+        <div><b id="resAcc">0%</b><span>ACCURACY</span></div>
+        <div><b id="resCombo">0</b><span>BEST COMBO</span></div>
+        <div><b id="resFlopped">0</b><span>MINES HIT</span></div>
+      </div>
+      <div class="result-name-row">
+        <label for="nameInput">NAME FOR THE BOARD</label>
+        <input id="nameInput" type="text" maxlength="10" autocomplete="off" spellcheck="false" value="YOU">
+      </div>
+      <div class="result-actions">
+        <button id="againBtn" class="cta big" type="button">
+          <span class="cta-main">PLAY AGAIN</span>
+          <span class="cta-sub">next player: press SPACE or click</span>
+        </button>
+        <button id="resetBtn" class="ghost-btn" type="button">↺ NEW PLAYER</button>
+      </div>
+      <div class="auto-reset">Auto-reset to the title screen in <b id="autoReset">25</b>s</div>
+      <div class="mini-board">
+        <div class="mini-board-title">LOCAL TOP 5</div>
+        <ol id="resultBoard" class="board-list compact"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOTH BOARD (separate monitor) -->
+  <section id="boardMode" class="screen hidden" aria-hidden="true">
+    <header class="booth-head">
+      <div class="brand-tag">LIVE BOOTH LEADERBOARD · LOCAL · NO WI-FI</div>
+      <h2 class="booth-logo">FLICK<span class="logo-or">OR</span>FLOP</h2>
+    </header>
+    <div class="booth-body">
+      <ol id="boothBoard" class="booth-list"></ol>
+    </div>
+    <footer class="booth-foot">Beat the score at the booth · your run takes 60 seconds · <span id="boothCount">0</span> runs on this device</footer>
+  </section>
+
+  <!-- tiny toast for events like FINAL RUSH, record, mute -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <div id="flash" class="flash"></div>
+
+  <button id="mutedChip" class="muted-chip hidden" type="button" title="Unmute (M)">🔇 MUTED — press M</button>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
